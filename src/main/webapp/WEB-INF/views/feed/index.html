@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лента</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/header :: header('feed')}"></div>
+
+<main class="page-shell">
+    <section class="hero-panel">
+        <div>
+            <span class="eyebrow">Общая лента</span>
+            <h1>Новости из ваших источников</h1>
+            <p>При каждом открытии страницы система проверяет все добавленные RSS-ленты и подтягивает новые записи.</p>
+        </div>
+        <a class="secondary-button" th:href="@{/sources}">Управлять источниками</a>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <h2>Посты</h2>
+            <span th:text="'Всего: ' + ${feedPage.totalItems}">Всего: 0</span>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(feedPage.posts)}">
+            <h3>Пока здесь пусто</h3>
+            <p>Добавьте хотя бы один RSS-источник, чтобы увидеть записи в общей ленте.</p>
+            <a class="primary-button" th:href="@{/sources}">Добавить источник</a>
+        </div>
+
+        <div class="post-list" th:if="${!#lists.isEmpty(feedPage.posts)}">
+            <article class="post-card" th:each="post : ${feedPage.posts}">
+                <div class="post-meta">
+                    <span class="source-pill" th:text="${post.sourceTitle}">Источник</span>
+                    <span th:text="${{post.publishedAt}}">24.03.2026 12:00</span>
+                </div>
+                <h3>
+                    <a th:href="@{/posts/{id}(id=${post.id})}"
+                       th:text="${post.title != null ? post.title : 'Без названия'}">Название поста</a>
+                </h3>
+            </article>
+        </div>
+
+        <nav class="pagination" th:if="${feedPage.totalPages > 1}">
+            <a th:if="${feedPage.hasPrevious}" th:href="@{/feed(page=${feedPage.previousPage})}">Назад</a>
+            <span th:text="'Страница ' + ${feedPage.currentPage} + ' из ' + ${feedPage.totalPages}">Страница 1 из 1</span>
+            <a th:if="${feedPage.hasNext}" th:href="@{/feed(page=${feedPage.nextPage})}">Вперёд</a>
+        </nav>
+    </section>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>

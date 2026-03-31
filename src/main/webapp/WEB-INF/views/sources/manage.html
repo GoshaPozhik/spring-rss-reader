@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Источники</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/header :: header('sources')}"></div>
+
+<main class="page-shell sources-layout">
+    <section class="content-card">
+        <div class="section-intro">
+            <span class="eyebrow">Новый источник</span>
+            <h1>Добавить RSS-ленту</h1>
+            <p>Укажите понятное название и URL RSS-источника. Валидатор сразу проверит, что адрес действительно отдаёт читаемый фид.</p>
+        </div>
+
+        <div class="flash success" data-autohide th:if="${param.added != null}">
+            Источник успешно добавлен.
+        </div>
+        <div class="flash success" data-autohide th:if="${param.deleted != null}">
+            Источник удалён.
+        </div>
+
+        <form class="form-grid" th:action="@{/sources}" th:object="${sourceForm}" method="post">
+            <label>
+                <span>Название</span>
+                <input type="text" th:field="*{title}" placeholder="Например, Habr Java">
+                <small class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></small>
+            </label>
+
+            <label>
+                <span>URL RSS</span>
+                <input type="text" th:field="*{url}" placeholder="https://example.com/rss.xml">
+                <small class="field-error" th:if="${#fields.hasErrors('url')}" th:errors="*{url}"></small>
+            </label>
+
+            <button class="primary-button" type="submit">Добавить источник</button>
+        </form>
+    </section>
+
+    <section class="content-card">
+        <div class="section-heading">
+            <h2>Мои источники</h2>
+            <span th:text="'Всего: ' + ${#lists.size(sources)}">Всего: 0</span>
+        </div>
+
+        <div class="empty-state" th:if="${#lists.isEmpty(sources)}">
+            <h3>Источников ещё нет</h3>
+            <p>После добавления первого RSS-адреса записи начнут появляться в общей ленте.</p>
+        </div>
+
+        <div class="source-list" th:if="${!#lists.isEmpty(sources)}">
+            <article class="source-card" th:each="source : ${sources}">
+                <div>
+                    <h3 th:text="${source.title}">Название</h3>
+                    <a class="primary-link" th:href="${source.url}" target="_blank" rel="noopener noreferrer" th:text="${source.url}">https://example.com/rss.xml</a>
+                </div>
+                <form th:action="@{/sources/{source}/delete(source=${source.id})}" method="post">
+                    <button class="danger-button" type="submit">Удалить</button>
+                </form>
+            </article>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+<script th:src="@{/static/js/app.js}"></script>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${post.title != null ? post.title : 'Пост'}">Пост</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/header :: header('feed')}"></div>
+
+<main class="page-shell">
+    <article class="content-card post-view">
+        <a class="back-link" th:href="@{/feed}">← Вернуться к ленте</a>
+
+        <div class="post-meta">
+            <span class="source-pill" th:text="${post.sourceTitle}">Источник</span>
+            <span th:text="${{post.publishedAt}}">24.03.2026 12:00</span>
+        </div>
+
+        <h1 th:text="${post.title != null ? post.title : 'Без названия'}">Название поста</h1>
+
+        <section th:if="${post.description != null}" class="post-section">
+            <h2>Описание</h2>
+            <div class="post-description" th:utext="${@htmlSanitizer.sanitize(post.description)}">Описание поста.</div>
+        </section>
+
+        <section th:if="${post.link != null}" class="post-section">
+            <h2>Оригинал</h2>
+            <a class="primary-link" th:href="${post.link}" target="_blank" rel="noopener noreferrer" th:text="${post.link}">https://example.com</a>
+        </section>
+    </article>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>

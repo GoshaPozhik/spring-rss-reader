@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ошибка</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body>
+<div th:replace="~{layout/header :: header('error')}"></div>
+
+<main class="page-shell">
+    <section class="content-card error-card">
+        <span class="eyebrow">500</span>
+        <h1>Что-то пошло не так</h1>
+        <p th:text="${message}">Мы не смогли обработать запрос. Попробуйте позже.</p>
+        <a class="primary-button" th:href="@{/feed}">Открыть ленту</a>
+    </section>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>

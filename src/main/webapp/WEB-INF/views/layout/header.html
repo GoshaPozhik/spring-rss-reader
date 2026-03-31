@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header class="site-header" th:fragment="header(active)">
+    <div class="container header-inner">
+        <a class="brand" th:href="@{/feed}">Pulse Reader</a>
+        <nav class="main-nav" th:if="${session.sessionUser != null}">
+            <a th:classappend="${active == 'feed'} ? ' active'" th:href="@{/feed}">Лента</a>
+            <a th:classappend="${active == 'sources'} ? ' active'" th:href="@{/sources}">Источники</a>
+        </nav>
+        <div class="header-actions">
+            <span class="user-badge" th:if="${session.sessionUser != null}" th:text="${session.sessionUser.username}">user</span>
+            <a class="ghost-link" th:if="${session.sessionUser == null}" th:href="@{/login}">Войти</a>
+            <form th:if="${session.sessionUser != null}" th:action="@{/logout}" method="post">
+                <button class="secondary-button" type="submit">Выйти</button>
+            </form>
+        </div>
+    </div>
+</header>
+</body>
+</html>

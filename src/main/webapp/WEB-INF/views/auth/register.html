@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link rel="stylesheet" th:href="@{/static/css/style.css}">
+</head>
+<body class="auth-page">
+<div th:replace="~{layout/header :: header('auth')}"></div>
+
+<main class="page-shell">
+    <section class="auth-card">
+        <div class="section-intro">
+            <span class="eyebrow">Новый аккаунт</span>
+            <h1>Регистрация</h1>
+            <p>Создайте учётную запись, чтобы собирать свои RSS-ленты в одном месте.</p>
+        </div>
+
+        <form class="form-grid" th:action="@{/register}" th:object="${registerForm}" method="post">
+            <label>
+                <span>Логин</span>
+                <input type="text" th:field="*{username}" placeholder="reader_admin">
+                <small class="field-error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></small>
+            </label>
+
+            <label>
+                <span>Пароль</span>
+                <input type="password" th:field="*{password}" placeholder="Минимум 6 символов">
+                <small class="field-error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></small>
+            </label>
+
+            <label>
+                <span>Подтверждение пароля</span>
+                <input type="password" th:field="*{confirmPassword}" placeholder="Повторите пароль">
+                <small class="field-error" th:if="${#fields.hasErrors('confirmPassword')}" th:errors="*{confirmPassword}"></small>
+            </label>
+
+            <button class="primary-button" type="submit">Зарегистрироваться</button>
+        </form>
+
+        <p class="muted-text">
+            Уже есть аккаунт?
+            <a th:href="@{/login}">Войти</a>
+        </p>
+    </section>
+</main>
+
+<div th:replace="~{layout/footer :: footer}"></div>
+</body>
+</html>
